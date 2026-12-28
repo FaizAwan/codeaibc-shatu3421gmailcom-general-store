@@ -1,2 +1,5 @@
-# codeaibc-shatu3421gmailcom-general-store
-general store by Anas Ali
+# general store
+
+Built by **Anas Ali** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/shatu3421gmailcom/general-store/

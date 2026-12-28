@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Anas Superstore Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --clr-primary:#4a90e2;
+  --clr-bg:#f5f7fa;
+  --clr-card:#fff;
+  --clr-text:#333;
+  --radius:12px;
+  --shadow:0 2px 8px rgba(0,0,0,0.1);
+  --font-main:'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --clr-bg:#1e1e1e;
+  --clr-card:#2c2c2c;
+  --clr-text:#eee;
+}
+body{
+  margin:0;
+  font-family:var(--font-main);
+  background:var(--clr-bg);
+  color:var(--clr-text);
+  display:flex;
+  min-height:100vh;
+}
+#app{flex:1;display:flex;flex-direction:column;}
+header{
+  background:var(--clr-primary);
+  color:#fff;
+  padding:1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav{
+  background:var(--clr-card);
+  box-shadow:var(--shadow);
+  width:250px;
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+}
+nav a{
+  padding:.8rem 1rem;
+  text-decoration:none;
+  color:var(--clr-text);
+  border-left:4px solid transparent;
+}
+nav a.active{border-left-color:var(--clr-primary);background:rgba(0,0,0,.05);}
+nav a:hover{background:rgba(0,0,0,.03);}
+main{
+  flex:1;
+  padding:1rem;
+  overflow:auto;
+}
+section{display:none;}
+section.active{display:block;}
+button{
+  cursor:pointer;
+  background:var(--clr-primary);
+  color:#fff;
+  border:none;
+  padding:.5rem 1rem;
+  border-radius:var(--radius);
+  margin: .2rem;
+}
+button:disabled{opacity:.5;cursor:not-allowed;}
+.input-group{margin:.5rem 0;display:flex;flex-direction:column;}
+.input-group label{margin-bottom:.2rem;}
+.input-group input, .input-group select{
+  padding:.4rem;
+  border:1px solid #ccc;
+  border-radius:var(--radius);
+}
+.card{
+  background:var(--clr-card);
+  padding:1rem;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin:.5rem 0;
+}
+.grid{
+  display:grid;
+  gap:1rem;
+}
+@media(max-width:768px){
+  nav{position:fixed;bottom:0;left:0;right:0;width:auto;height:60px;flex-direction:row;z-index:10;}
+  nav a{flex:1;text-align:center;padding:.5rem;}
+  main{padding-bottom:70px;}
+}
+.toast{
+  position:fixed;bottom:1rem;right:1rem;background:#333;color:#fff;padding:.5rem 1rem;border-radius:var(--radius);opacity:0;transition:opacity .3s;
+}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1 id="appTitle">Anas Superstore Pro</h1>
+  <div>
+    <button id="themeToggle">🌓</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</header>
+<nav id="sidebar">
+  <a href="#" data-section="dashboard" class="active">Dashboard</a>
+  <a href="#" data-section="pos">POS Billing</a>
+  <a href="#" data-section="products">Products</a>
+  <a href="#" data-section="customers">Customers</a>
+  <a href="#" data-section="suppliers">Suppliers</a>
+  <a href="#" data-section="purchases">Purchases</a>
+  <a href="#" data-section="employees">Employees</a>
+  <a href="#" data-section="expenses">Expenses</a>
+  <a href="#" data-section="reports">Reports</a>
+  <a href="#" data-section="settings">Settings</a>
+</nav>
+<main>
+  <section id="dashboard" class="active"><div class="card">Dashboard - demo numbers will appear here.</div></section>
+  <section id="pos"><div class="card">POS Billing - Coming soon.</div></section>
+  <section id="products"><div class="card">
+    <h2>Products</h2>
+    <button id="addProductBtn">Add Product</button>
+    <input type="text" id="productSearch" placeholder="Search...">
+    <div id="productList"></div>
+  </div></section>
+  <section id="customers"><div class="card">Customers module placeholder.</div></section>
+  <section id="suppliers"><div class="card">Suppliers module placeholder.</div></section>
+  <section id="purchases"><div class="card">Purchases module placeholder.</div></section>
+  <section id="employees"><div class="card">Employees module placeholder.</div></section>
+  <section id="expenses"><div class="card">Expenses module placeholder.</div></section>
+  <section id="reports"><div class="card">Reports module placeholder.</div></section>
+  <section id="settings"><div class="card">
+    <h2>Settings</h2>
+    <div class="input-group"><label>Shop Name</label><input type="text" id="shopName"></div>
+    <div class="input-group"><label>Tax Rate (%)</label><input type="number" id="taxRate" min="0"></div>
+    <button id="saveSettingsBtn">Save Settings</button>
+    <h3>Change Password</h3>
+    <div class="input-group"><label>Current Password</label><input type="password" id="currPass"></div>
+    <div class="input-group"><label>New Password</label><input type="password" id="newPass"></div>
+    <button id="changePassBtn">Change Password</button>
+    <h3>Backup / Restore</h3>
+    <button id="backupBtn">Backup Data</button>
+    <input type="file" id="restoreInput" style="display:none">
+    <button id="restoreBtn">Restore Data</button>
+    <button id="clearDemoBtn">Clear Demo Data</button>
+  </div></section>
+  <section id="loginScreen"><div class="card" style="max-width:300px;margin:auto;">
+    <h2>Login</h2>
+    <div class="input-group"><label>Username</label><input type="text" id="loginUser"></div>
+    <div class="input-group"><label>Password</label><input type="password" id="loginPass"></div>
+    <button id="loginBtn">Login</button>
+    <div id="loginMsg"></div>
+    <p>Admin: admin / admin123</p>
+    <p>Manager: manager / manager123</p>
+    <p>Cashier: cashier / cashier123</p>
+  </div></section>
+</main>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+/* ---------- Utilities ---------- */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+function saveData(key,obj){localStorage.setItem(key,JSON.stringify(obj));}
+function loadData(key){return JSON.parse(localStorage.getItem(key)||'null');}
+function ensureDemo(){
+  if(!loadData('products')){
+    const demoProducts=[{id:1,name:'Apple',category:'Fruit',barcode:'111',purchase:30,sale:50,stock:100,expiry:''}];
+    saveData('products',demoProducts);
+    showToast('Demo Data Loaded');
+  }
+  if(!loadData('users')){
+    const users=[
+      {username:'admin',password:'admin123',role:'admin'},
+      {username:'manager',password:'manager123',role:'manager'},
+      {username:'cashier',password:'cashier123',role:'cashier'}
+    ];
+    saveData('users',users);
+  }
+  if(!loadData('settings')){
+    saveData('settings',{shopName:'Anas Superstore',taxRate:5});
+  }
+}
+ensureDemo();
+
+/* ---------- Authentication ---------- */
+let currentUser=null;
+function renderApp(){
+  const isAuth=currentUser!==null;
+  document.getElementById('loginScreen').style.display=isAuth?'none':'block';
+  document.getElementById('appTitle').textContent=isAuth?'Anas Superstore Pro - '+currentUser.role.toUpperCase():'Anas Superstore Pro';
+  document.querySelectorAll('nav a,section').forEach(el=>el.style.display=isAuth?'':'none');
+  if(isAuth){
+    loadSettings();
+    loadProducts();
+  }
+}
+document.getElementById('loginBtn').onclick=()=>{
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const users=loadData('users')||[];
+  const user=users.find(x=>x.username===u && x.password===p);
+  if(user){
+    currentUser=user;
+    renderApp();
+    showToast('Login successful');
+  }else{
+    document.getElementById('loginMsg').textContent='Wrong username or password';
+  }
+};
+document.getElementById('logoutBtn').onclick=()=>{
+  currentUser=null;
+  renderApp();
+};
+
+/* ---------- Theme Toggle ---------- */
+document.getElementById('themeToggle').onclick=()=>{
+  const html=document.documentElement;
+  const newTheme=html.dataset.theme==='light'?'dark':'light';
+  html.dataset.theme=newTheme;
+};
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav a').forEach(a=>{
+  a.onclick=e=>{
+    e.preventDefault();
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    const sec=a.dataset.section;
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+  };
+});
+
+/* ---------- Settings ---------- */
+function loadSettings(){
+  const set=loadData('settings');
+  document.getElementById('shopName').value=set.shopName;
+  document.getElementById('taxRate').value=set.taxRate;
+}
+document.getElementById('saveSettingsBtn').onclick=()=>{
+  const set={shopName:document.getElementById('shopName').value,
+             taxRate:parseFloat(document.getElementById('taxRate').value)||0};
+  saveData('settings',set);
+  showToast('Settings saved');
+};
+document.getElementById('changePassBtn').onclick=()=>{
+  const curr=document.getElementById('currPass').value;
+  const neu=document.getElementById('newPass').value;
+  if(curr!==currentUser.password){
+    showToast('Current password wrong');
+    return;
+  }
+  const users=loadData('users').map(u=>u.username===currentUser.username?{...u,password:neu}:u);
+  saveData('users',users);
+  currentUser.password=neu;
+  showToast('Password changed');
+};
+document.getElementById('backupBtn').onclick=()=>{
+  const data={products:loadData('products'),customers:loadData('customers'),settings:loadData('settings')};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='anas_superstore_backup.json';
+  a.click();
+};
+document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreInput').click();
+document.getElementById('restoreInput').onchange=e=>{
+  const file=e.target.files[0];
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.products)saveData('products',data.products);
+      if(data.customers)saveData('customers',data.customers);
+      if(data.settings)saveData('settings',data.settings);
+      showToast('Data restored');
+    }catch{showToast('Invalid file');}
+    renderApp();
+  };
+  reader.readAsText(file);
+};
+document.getElementById('clearDemoBtn').onclick=()=>{
+  localStorage.clear();
+  ensureDemo();
+  renderApp();
+  showToast('Demo data cleared');
+};
+
+/* ---------- Products Module ---------- */
+function renderProductList(filter=''){
+  const list=document.getElementById('productList');
+  const products=loadData('products')||[];
+  const filtered=products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+  list.innerHTML='';
+  filtered.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='card';
+    div.innerHTML=`<strong>${p.name}</strong> (${p.category})<br>
+      Stock: ${p.stock} | Sale: ${p.sale} | Purchase: ${p.purchase}<br>
+      <button data-id="${p.id}" class="editBtn">Edit</button>
+      <button data-id="${p.id}" class="delBtn">Delete</button>`;
+    list.appendChild(div);
+  });
+  // attach events
+  document.querySelectorAll('.editBtn').forEach(btn=>btn.onclick=()=>openProductForm(btn.dataset.id));
+  document.querySelectorAll('.delBtn').forEach(btn=>btn.onclick=()=>deleteProduct(btn.dataset.id));
+}
+function openProductForm(id=null){
+  const isEdit=!!id;
+  const products=loadData('products')||[];
+  const prod=isEdit?products.find(p=>p.id==id):{id:Date.now(),name:'',category:'',barcode:'',purchase:0,sale:0,stock:0,expiry:''};
+  const form=document.createElement('div');
+  form.className='card';
+  form.innerHTML=`
+    <h3>${isEdit?'Edit':'Add'} Product</h3>
+    <div class="input-group"><label>Name</label><input id="pName" value="${prod.name}"></div>
+    <div class="input-group"><label>Category</label><input id="pCat" value="${prod.category}"></div>
+    <div class="input-group"><label>Barcode</label><input id="pBar" value="${prod.barcode}"></div>
+    <div class="input-group"><label>Purchase Price</label><input type="number" id="pPurchase" value="${prod.purchase}"></div>
+    <div class="input-group"><label>Sale Price</label><input type="number" id="pSale" value="${prod.sale}"></div>
+    <div class="input-group"><label>Stock</label><input type="number" id="pStock" value="${prod.stock}"></div>
+    <div class="input-group"><label>Expiry (optional)</label><input id="pExpiry" value="${prod.expiry}"></div>
+    <button id="saveProdBtn">Save</button>
+    <button id="cancelProdBtn">Cancel</button>
+  `;
+  document.getElementById('products').appendChild(form);
+  document.getElementById('saveProdBtn').onclick=()=>{
+    const newProd={id:prod.id,
+      name:document.getElementById('pName').value.trim(),
+      category:document.getElementById('pCat').value.trim(),
+      barcode:document.getElementById('pBar').value.trim(),
+      purchase:parseFloat(document.getElementById('pPurchase').value)||0,
+      sale:parseFloat(document.getElementById('pSale').value)||0,
+      stock:parseInt(document.getElementById('pStock').value)||0,
+      expiry:document.getElementById('pExpiry').value.trim()
+    };
+    if(!newProd.name||!newProd.category){
+      showToast('Name and Category required');
+      return;
+    }
+    const arr=isEdit?products.map(p=>p.id==id?newProd:p):[...products,newProd];
+    saveData('products',arr);
+    form.remove();
+    renderProductList();
+    showToast('Product saved');
+  };
+  document.getElementById('cancelProdBtn').onclick=()=>form.remove();
+}
+function deleteProduct(id){
+  if(currentUser.role!=='admin'){showToast('Only admin can delete');return;}
+  if(confirm('Are you sure to delete this product?')){
+    const arr=(loadData('products')||[]).filter(p=>p.id!=id);
+    saveData('products',arr);
+    renderProductList();
+    showToast('Deleted');
+  }
+}
+document.getElementById('addProductBtn').onclick=()=>openProductForm();
+document.getElementById('productSearch').oninput=e=>renderProductList(e.target.value);
+function loadProducts(){renderProductList();}
+
+/* ---------- Initial Render ---------- */
+renderApp();
+</script>
+</body>
+</html>
